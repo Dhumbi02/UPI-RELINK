@@ -1,0 +1,11 @@
+
+###
+###
+POST http://localhost:5000/api/audit/add
+Content-Type: application/json
+
+{
+  "action": "Complaint Status Updated",
+  "userId": "ADMIN001",
+  "details": "Changed complaint status from Pending to Under Review"
+}
