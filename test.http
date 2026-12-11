@@ -9,3 +9,20 @@ Content-Type: application/json
   "userId": "ADMIN001",
   "details": "Changed complaint status from Pending to Under Review"
 }
+
+### Test ML Prediction
+
+POST http://localhost:5000/api/ml/predict
+Content-Type: application/json
+
+{
+    "Reassigned": 1,
+    "Days_Since_Revocation": 220,
+    "Old_UPI_Mapping": 1,
+    "Old_Bank_Mapping": 1,
+    "Multiple_Identity_Records": 1,
+    "Ownership_Mismatch": 1,
+    "Unresolved_Mapping": 1,
+    "New_Device": 1,
+    "Recovery_Attempts": 5
+}

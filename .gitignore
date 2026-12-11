@@ -7,6 +7,7 @@ node_modules/
 
 # Firebase credentials
 firebase-key.json
+<<<<<<< HEAD
 firebase-key-old.json
 
 # Logs
@@ -22,3 +23,9 @@ venv/
 
 # Generated temporary files
 .DS_Store
+=======
+.env
+ML/venv/
+__pycache__/
+*.pyc
+>>>>>>> 84ab2963f4e7758c29e36443cb9811d489fe2af2
