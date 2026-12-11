@@ -7,6 +7,10 @@ const cors = require("cors");
 const riskRoutes = require("./routes/risk");
 const auditRoutes = require("./routes/audit");
 require("dotenv").config();
+const historyRoutes = require("./routes/history");
+const verificationRoutes = require("./routes/verification");
+const BulkScanRoutes = require("./routes/BulkScan");
+const helpRoutes = require("./routes/help");
 
 const app = express();
 
@@ -17,6 +21,10 @@ app.use("/api/notification", notificationRoutes);
 app.use("/api/mobile",mobileRoutes);
 app.use("/api/risk",riskRoutes);
 app.use("/api/audit",auditRoutes);
+app.use("/api/history", historyRoutes);
+app.use("/api/verification", verificationRoutes);
+app.use("/api/bulk-scan", BulkScanRoutes);
+app.use("/api/help", helpRoutes);
 // Test Route
 app.get("/", (req, res) => {
     res.send("🚀 UPI ReLink Backend is Running!");
