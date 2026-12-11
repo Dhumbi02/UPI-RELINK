@@ -10,22 +10,29 @@ router.post("/add", async (req, res) => {
 
         const {
             oldNumber,
+            currentMobileNumber,
+            previousOwnerId,
+            currentOwnerId,
+            previousUPIMapping,
             linkedUPI,
-            riskStatus
+            
         } = req.body;
-
+        const reassigned = previousOwnerId !== currentOwnerId;
 
         const mobileRef = db.ref("mobileNumbers").push();
 
 
-        await mobileRef.set({
+     await mobileRef.set({
 
-            oldNumber,
-            linkedUPI,
-            riskStatus,
-            createdAt: new Date().toISOString()
+    oldNumber,
+    currentMobileNumber,
+    previousOwnerId,
+    currentOwnerId,
+    previousUPIMapping,
+    reassigned,
+    createdAt: new Date().toISOString()
 
-        });
+});
 
 
         res.json({
