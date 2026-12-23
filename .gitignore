@@ -29,3 +29,12 @@ ML/venv/
 __pycache__/
 *.pyc
 >>>>>>> 84ab2963f4e7758c29e36443cb9811d489fe2af2
+
+# Frontend dependencies and build files
+frontend/node_modules/
+frontend/dist/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
