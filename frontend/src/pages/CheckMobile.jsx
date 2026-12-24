@@ -64,9 +64,7 @@ export default function CheckMobile() {
             </h3>
             {detection.reasons.map((reason) => <p key={reason}>• {reason}</p>)}
             {detection.dataQualityWarnings.map((w) => <p key={w} className="error">{w}</p>)}
-            <button className="primary-button" onClick={checkConflict} disabled={busy}>
-              Check identity conflict
-            </button>
+            
           </div>
           <RiskForm record={record} />
         </div>

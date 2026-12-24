@@ -19,12 +19,6 @@ input_data = json.loads(sys.argv[1])
 
 # Prepare input features in training order
 features = [
-    "Reassigned",
-    "Days_Since_Revocation",
-    "Old_UPI_Mapping",
-    "Old_Bank_Mapping",
-    "Multiple_Identity_Records",
-    "Ownership_Mismatch",
     "Unresolved_Mapping",
     "New_Device",
     "Recovery_Attempts"
@@ -38,13 +32,19 @@ prediction = model.predict(sample)[0]
 # Probability scores
 probabilities = model.predict_proba(sample)[0]
 
+# Get probability of the predicted class only
+predicted_index = list(model.classes_).index(prediction)
+
+confidence = round(
+    float(probabilities[predicted_index]) * 100,
+    2
+)
+
 result = {
     "predicted_risk": str(prediction),
-    "probabilities": {
-        str(risk): round(float(probability), 4)
-        for risk, probability in zip(model.classes_, probabilities)
-    }
+    "confidence": confidence
 }
+
 
 # Output JSON only for Node.js
 print(json.dumps(result))
