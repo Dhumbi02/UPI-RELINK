@@ -50,6 +50,26 @@ router.post("/check", async (req, res) => {
             });
         }
 
+        // Reuse an open conflict instead of creating a duplicate on each check
+        const existing = await db
+            .ref("identityConflicts")
+            .orderByChild("mobileNumber")
+            .equalTo(mobileNumber)
+            .once("value");
+
+        const open = Object.entries(existing.val() || {})
+            .find(([, item]) => item.status === "PENDING");
+
+        if (open) {
+            return res.json({
+                success: true,
+                conflictFound: true,
+                message: "Identity conflict already under review.",
+                conflictId: open[0],
+                data: open[1]
+            });
+        }
+
         // Store the detected conflict in Firebase
         const conflictRef = db.ref("identityConflicts").push();
 

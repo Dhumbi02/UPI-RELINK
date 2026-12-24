@@ -270,6 +270,23 @@
   border: 0;
 }
 
+.content .info-card { margin-bottom: 18px; }
+.form { display: grid; gap: 14px; max-width: 520px; }
+.form.wide { max-width: none; }
+.form h2, .form h3, .form p { margin: 0; }
+.form label { display: grid; gap: 6px; font-size: 13px; }
+.form input, .form textarea { font: inherit; padding: 10px 12px; border: 1px solid #d5dbe5; border-radius: 8px; }
+.form label.check { display: flex; align-items: center; gap: 8px; }
+.form .primary-button { justify-self: start; }
+.login-screen { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
+.login-screen .form { width: 100%; max-width: 400px; }
+.link-button { border: 0; background: none; color: #246bfd; }
+.info-card p.error, .form p.error { color: #b42318; }
+.info-card p.success, .form p.success { color: #067647; }
+.badge { font-size: 12px; padding: 3px 9px; border-radius: 99px; margin-left: 6px; }
+.badge.warn { background: #fef0c7; color: #93370d; }
+.badge.ok { background: #dcfae6; color: #067647; }
+
 @media (max-width: 900px) {
   .sidebar {
     transform: translateX(-100%);

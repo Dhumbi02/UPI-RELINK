@@ -3,8 +3,19 @@ const express = require("express");
 const router = express.Router();
 const { PythonShell } = require("python-shell");
 const path = require("path");
+const fs = require("fs");
 
 const mlPath = path.join(__dirname, "..", "ML");
+
+// PYTHON_PATH, else the ML virtual environment, else the system Python
+const venvPython = process.platform === "win32"
+    ? path.join(mlPath, "venv", "Scripts", "python.exe")
+    : path.join(mlPath, "venv", "bin", "python");
+
+const pythonPath = process.env.PYTHON_PATH ||
+    (fs.existsSync(venvPython)
+        ? venvPython
+        : process.platform === "win32" ? "python" : "python3");
 
 router.post("/predict", async (req, res) => {
     try {
@@ -33,7 +44,7 @@ router.post("/predict", async (req, res) => {
 
         const options = {
             mode: "text",
-            pythonPath: path.join(mlPath, "venv", "Scripts", "python.exe"),
+            pythonPath,
             scriptPath: path.join(mlPath, "src"),
             args: [JSON.stringify(req.body)]
         };

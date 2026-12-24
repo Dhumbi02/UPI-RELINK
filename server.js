@@ -10,21 +10,23 @@ const helpRoutes = require("./routes/help");
 const mlRoutes = require("./routes/ml");
 const mobileRoutes = require("./routes/mobile");
 const conflictRoutes = require("./routes/conflict");
+const authRoutes = require("./routes/auth");
+const complaintRoutes = require("./routes/complaint");
+const notificationRoutes = require("./routes/notification");
+const riskRoutes = require("./routes/risk");
+const auditRoutes = require("./routes/audit");
 const app = express();
 
 // Middleware
 app.use(cors());
 app.use(express.json());
+app.use("/api/auth", authRoutes);
+app.use("/api/complaint", complaintRoutes);
+app.use("/api/notification", notificationRoutes);
+app.use("/api/risk", riskRoutes);
+app.use("/api/audit", auditRoutes);
 app.use("/api/mobile", mobileRoutes);
 app.use("/api/conflict", conflictRoutes);
-// Temporary conflict route test
-app.get("/api/conflict/test", (req, res) => {
-    res.json({
-        success: true,
-        message: "Conflict route is registered!"
-    });
-});
-
 
 // Existing routes
 app.use("/api/history", historyRoutes);

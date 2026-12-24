@@ -111,8 +111,7 @@ console.log("Firebase snapshot data:", snapshot.val());
 
         // A direct-key record is a single object.
         // Legacy query results may contain multiple records.
-        const entries = records.currentOwnerId !== undefined ||
-            records.previousOwnerId !== undefined
+        const entries = snapshot.key === number
             ? [[number, records]]
             : Object.entries(records);
 

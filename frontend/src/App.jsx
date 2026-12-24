@@ -13,6 +13,12 @@ import {
   Search,
 } from "lucide-react";
 import "./App.css";
+import { session } from "./api";
+import Login from "./pages/Login";
+import CheckMobile from "./pages/CheckMobile";
+import SubmitComplaint from "./pages/SubmitComplaint";
+import { ComplaintStatus, Notifications } from "./pages/Lists";
+import Help from "./pages/Help";
 
 const menuItems = [
   { name: "Dashboard", icon: LayoutDashboard },
@@ -27,6 +33,27 @@ const menuItems = [
 export default function App() {
   const [activePage, setActivePage] = useState("Dashboard");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [auth, setAuth] = useState(session.get);
+
+  if (!auth) {
+    return <Login onLogin={(value) => { session.set(value); setAuth(value); }} />;
+  }
+
+  const { user } = auth;
+  const pages = {
+    "Check Mobile Number": <CheckMobile />,
+    "Submit Complaint": <SubmitComplaint user={user} />,
+    "Complaint Status": <ComplaintStatus />,
+    "Notifications": <Notifications user={user} />,
+    "AI Help": <Help />,
+    "Profile": (
+      <div className="info-card">
+        <h3>{user.name}</h3>
+        <p>{user.mobile}</p>
+        <p>{user.email}</p>
+      </div>
+    ),
+  };
 
   return (
     <div className="app">
@@ -62,7 +89,7 @@ export default function App() {
         </nav>
 
         <div className="sidebar-bottom">
-          <button className="nav-item" onClick={() => alert("Logout will be added later.")}>
+          <button className="nav-item" onClick={() => { session.clear(); setAuth(null); setActivePage("Dashboard"); }}>
             <LogOut size={19} />
             <span>Logout</span>
           </button>
@@ -85,9 +112,9 @@ export default function App() {
           </div>
 
           <div className="user-info">
-            <div className="avatar">U</div>
+            <div className="avatar">{user.name?.[0]?.toUpperCase() || "U"}</div>
             <div>
-              <strong>User</strong>
+              <strong>{user.name || user.mobile}</strong>
               <p>UPI-RELINK Member</p>
             </div>
           </div>
@@ -150,32 +177,7 @@ export default function App() {
               </div>
             </>
           ) : (
-            <div className="info-card page-placeholder">
-              <div className="placeholder-icon">
-                {activePage === "Check Mobile Number" ? (
-                  <Smartphone size={32} />
-                ) : activePage === "Submit Complaint" ? (
-                  <FileText size={32} />
-                ) : activePage === "Notifications" ? (
-                  <Bell size={32} />
-                ) : activePage === "AI Help" ? (
-                  <HelpCircle size={32} />
-                ) : (
-                  <ShieldCheck size={32} />
-                )}
-              </div>
-              <h2>{activePage}</h2>
-              <p>
-                This page layout is ready. We will add its form and functionality
-                in the next steps.
-              </p>
-              <button
-                className="primary-button"
-                onClick={() => setActivePage("Dashboard")}
-              >
-                Back to Dashboard
-              </button>
-            </div>
+            pages[activePage]
           )}
         </section>
       </main>
