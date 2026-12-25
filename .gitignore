@@ -16,8 +16,10 @@ __pycache__/
 *.pyc
 venv/
 .venv/
+ML/venv/
 
-# Frontend build
+# Frontend dependencies and build
+frontend/node_modules/
 frontend/dist/
 
 .DS_Store
