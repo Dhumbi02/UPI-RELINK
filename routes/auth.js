@@ -2,11 +2,28 @@ const express = require("express");
 const router = express.Router();
 const db = require("../firebase");
 const jwt = require("jsonwebtoken");
+const { JWT_SECRET } = require("../config");
 
 // Register API
 router.post("/register", async (req, res) => {
     try {
         const { name, mobile, email } = req.body;
+
+        if (!name || !email || !/^[6-9]\d{9}$/.test(String(mobile || ""))) {
+            return res.status(400).json({
+                success: false,
+                message: "Name, email and a valid 10-digit mobile number are required."
+            });
+        }
+
+        const existing = (await db.ref("users").once("value")).val() || {};
+
+        if (Object.values(existing).some(user => user.mobile === mobile)) {
+            return res.status(409).json({
+                success: false,
+                message: "This mobile number is already registered. Please log in."
+            });
+        }
 
         const newUser = db.ref("users").push();
 
@@ -54,7 +71,7 @@ router.post("/login", async (req, res) => {
         {
             mobile: foundUser.mobile
         },
-        "UPI_RELINK_SECRET",
+        JWT_SECRET,
         {
             expiresIn: "1h"
         }

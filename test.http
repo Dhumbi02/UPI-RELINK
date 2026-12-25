@@ -9,3 +9,92 @@ Content-Type: application/json
   "userId": "ADMIN001",
   "details": "Changed complaint status from Pending to Under Review"
 }
+
+### Test ML Prediction
+
+POST http://localhost:5000/api/ml/predict
+Content-Type: application/json
+
+{
+    "Reassigned": 1,
+    "Days_Since_Revocation": 220,
+    "Old_UPI_Mapping": 1,
+    "Old_Bank_Mapping": 1,
+    "Multiple_Identity_Records": 1,
+    "Ownership_Mismatch": 1,
+    "Unresolved_Mapping": 1,
+    "New_Device": 1,
+    "Recovery_Attempts": 5
+}
+### Objective 1 - Test mobile number without reassignment
+GET http://localhost:5000/api/mobile/check/9686708444
+
+
+### Objective 1 - Test reassigned mobile number
+GET http://localhost:5000/api/mobile/check/9876543210
+
+
+### Objective 1 - Test ownership conflict indicators
+GET http://localhost:5000/api/mobile/check/8660169573
+
+
+### Objective 1 - Test invalid mobile number
+GET http://localhost:5000/api/mobile/check/12345
+
+
+### Objective 1 - Test mobile number not present in Firebase
+GET http://localhost:5000/api/mobile/check/9999999999
+
+### Test 1 - Normal mobile number
+GET http://localhost:5000/api/mobile/check/9686708444
+
+### Test 2 - Reassigned mobile number
+GET http://localhost:5000/api/mobile/check/9876543210
+
+### Test 3 - Another reassigned mobile number
+GET http://localhost:5000/api/mobile/check/8660169573
+
+### Test 2 - Reassigned mobile number
+GET http://localhost:5000/api/mobile/check/9876543210
+
+### Test 3 - Additional mobile number
+GET http://localhost:5000/api/mobile/check/8660169573
+
+### Test 4 - High-risk mobile number
+GET http://localhost:5000/api/mobile/check/9901385411
+
+
+### Temporary conflict route test
+GET http://localhost:5000/api/conflict/test
+
+###
+
+### Identity conflict detection test
+POST http://localhost:5000/api/conflict/check
+Content-Type: application/json
+
+{
+    "mobileNumber": "9901385411"
+}
+### Objective 2 - Identity Conflict Detection
+POST http://localhost:5000/api/conflict/check
+Content-Type: application/json
+
+{
+  "mobileNumber": "9901385411"
+}
+### Get conflicts for mobile number
+GET http://localhost:5000/api/conflict/9901385411
+### Get conflict details
+GET http://localhost:5000/api/conflict/details/-P9YfFxH-bXQ9ZieLa-2
+
+### Resolve identity conflict
+PUT http://localhost:5000/api/conflict/resolve/-P9YfFxH-bXQ9ZieLa-2
+Content-Type: application/json
+
+{
+    "resolutionNotes": "Previous identity mapping verified and conflict resolved after manual verification.",
+    "resolvedBy": "ADMIN001"
+}
+### Verify resolved conflict
+GET http://localhost:5000/api/conflict/details/-P9YfFxH-bXQ9ZieLa-2

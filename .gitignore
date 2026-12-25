@@ -1,3 +1,23 @@
-node_modules
-firebase-key.json
+# Dependencies
+node_modules/
+
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
+firebase-key.json
+firebase-key-old.json
+
+# Logs
+*.log
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Frontend build
+frontend/dist/
+
+.DS_Store

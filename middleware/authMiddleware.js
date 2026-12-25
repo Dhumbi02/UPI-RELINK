@@ -1,8 +1,10 @@
 const jwt = require("jsonwebtoken");
+const { JWT_SECRET } = require("../config");
 
 const authMiddleware = (req, res, next) => {
 
-    const token = req.headers.authorization;
+    // Accepts "Bearer <token>" or the bare token
+    const token = (req.headers.authorization || "").replace(/^Bearer\s+/i, "");
 
     if (!token) {
         return res.status(401).json({
@@ -15,7 +17,7 @@ const authMiddleware = (req, res, next) => {
 
         const decoded = jwt.verify(
             token,
-            "UPI_RELINK_SECRET"
+            JWT_SECRET
         );
 
         req.user = decoded;

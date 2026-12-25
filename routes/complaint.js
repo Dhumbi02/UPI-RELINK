@@ -5,7 +5,7 @@ const db = require("../firebase");
 const authMiddleware = require("../middleware/authMiddleware");
 
 // Report Complaint
-router.post("/report", async (req, res) => {
+router.post("/report", authMiddleware, async (req, res) => {
     try {
         const {
             name,
@@ -16,15 +16,23 @@ router.post("/report", async (req, res) => {
             description
         } = req.body;
 
+        if (!name || !mobile || !description) {
+            return res.status(400).json({
+                success: false,
+                message: "Name, mobile number and description are required."
+            });
+        }
+
         const complaintRef = db.ref("complaints").push();
 
         await complaintRef.set({
             name,
             mobile,
-            upiId,
-            transactionId,
-            amount,
+            upiId: upiId || "",
+            transactionId: transactionId || "",
+            amount: amount || "",
             description,
+            reportedBy: req.user.mobile,
             status: "Pending",
             createdAt: new Date().toISOString()
         });
@@ -41,6 +49,26 @@ router.post("/report", async (req, res) => {
         });
     }
 });
+// Complaints filed by the logged-in user
+router.get("/mine", authMiddleware, async (req, res) => {
+    try {
+        const snapshot = await db.ref("complaints").once("value");
+
+        const complaints = Object.entries(snapshot.val() || {})
+            .filter(([, c]) => (c.reportedBy || c.mobile) === req.user.mobile)
+            .map(([id, c]) => ({ id, ...c }))
+            .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+
+        res.json({ success: true, complaints });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+});
+
 // Get All Complaints
 router.get("/list", authMiddleware, async (req, res) => {
     try {
